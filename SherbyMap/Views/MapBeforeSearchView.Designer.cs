@@ -37,9 +37,9 @@
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(133, 426);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(255, 20);
+            this.label1.Size = new System.Drawing.Size(94, 20);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Barre de recherche, carte, boutons";
+            this.label1.Text = "Hello World!";
             this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // button1
