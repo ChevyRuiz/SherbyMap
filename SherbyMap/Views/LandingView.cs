@@ -32,5 +32,7 @@ namespace SherbyMap.Views
             panel.Controls.Clear();
             panel.Controls.Add(vue);
         }
+
+       
     }
 }
