@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace SherbyMap.Views
 {
-    public partial class MapBeforeSearchView : UserControl
+    public partial class MapView : UserControl
     {
-        public MapBeforeSearchView()
+        public MapView()
         {
             InitializeComponent();
         }

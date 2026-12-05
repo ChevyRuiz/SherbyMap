@@ -26,7 +26,7 @@ namespace SherbyMap.Views
         {
             Control panel = this.Parent;
 
-            MapBeforeSearchView vue = new MapBeforeSearchView();
+            MapView vue = new MapView();
             vue.Dock = DockStyle.Fill;
 
             panel.Controls.Clear();

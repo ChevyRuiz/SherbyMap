@@ -60,11 +60,11 @@
     <Compile Include="Views\LandingView.Designer.cs">
       <DependentUpon>LandingView.cs</DependentUpon>
     </Compile>
-    <Compile Include="Views\MapBeforeSearchView.cs">
+    <Compile Include="Views\MapView.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Views\MapBeforeSearchView.Designer.cs">
-      <DependentUpon>MapBeforeSearchView.cs</DependentUpon>
+    <Compile Include="Views\MapView.Designer.cs">
+      <DependentUpon>MapView.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\SearchView.cs">
       <SubType>UserControl</SubType>
@@ -88,8 +88,8 @@
     <EmbeddedResource Include="Views\LandingView.resx">
       <DependentUpon>LandingView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Views\MapBeforeSearchView.resx">
-      <DependentUpon>MapBeforeSearchView.cs</DependentUpon>
+    <EmbeddedResource Include="Views\MapView.resx">
+      <DependentUpon>MapView.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Views\SearchView.resx">
       <DependentUpon>SearchView.cs</DependentUpon>
