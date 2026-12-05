@@ -25,12 +25,6 @@ namespace SherbyMap.Views
         private void button1_Click(object sender, EventArgs e)
         {
             Control panel = this.Parent;
-
-            MapAfterSearchView vue = new MapAfterSearchView();
-            vue.Dock = DockStyle.Fill;
-
-            panel.Controls.Clear();
-            panel.Controls.Add(vue);
         }
     }
 }
