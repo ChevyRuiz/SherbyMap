@@ -18,6 +18,7 @@ namespace SherbyMap.Controllers
         {
             _mapView = mapView;
             _floors = floors;
+            // Quoi faire quand l'utilisateur change d'étage
             _mapView.EtageChanged += (s, etage) =>
             {
                 _floors.currentFloor = etage; 
@@ -36,11 +37,13 @@ namespace SherbyMap.Controllers
                 _mapView.AfficherEtage(_floors.floorFileNames[_floors.currentFloor - 1]);
             };
             _mapView.SearchClicked += (s, e) => SearchClicked?.Invoke(this, EventArgs.Empty);
+            // Quoi faire quand l'utilisateur clique sur le bouton avec un X
             _mapView.ClearClicked += (s, e) =>
             {
                 _mapView.cheminActive = false;
                 _mapView.HideChemin();
             };
+            // Quoi faire quand l'utilisateur clique sur le bouton avec le triangle
             _mapView.PositionClicked += (s, e) =>
             {
                 _floors.currentFloor = _floors.floorWithChemin;
@@ -54,6 +57,7 @@ namespace SherbyMap.Controllers
  
         }
 
+        // Affiche le chemin rouge sur la carte
         public void AfficherChemin()
         {
             _floors.currentFloor = _floors.floorWithChemin;

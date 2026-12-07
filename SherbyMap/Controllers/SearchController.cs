@@ -13,24 +13,18 @@ namespace SherbyMap.Controllers
         private readonly ISearchView _searchView;
         private readonly Classrooms _classrooms;
 
-        public EventHandler<string> ClassRoomClicked;
+        public event EventHandler<string> ClassRoomClicked;
         public event EventHandler ExitClicked;
 
         public SearchController(ISearchView searchView, Classrooms classrooms)
         {
             _searchView = searchView;
             _classrooms = classrooms;
-            _searchView.SearchTextChanged += (s, e) => UpdateSearchResults();
+            _classrooms.Subscribe(_searchView);
+            _searchView.SearchTextChanged += (s, e) => _classrooms.RechercherSalles(_searchView.SearchText);
             _searchView.ClassRoomClicked += (s, classroomId) => ClassRoomClicked?.Invoke(this, classroomId);
             _searchView.ExitClicked += (s, e) => ExitClicked?.Invoke(this, EventArgs.Empty);
-            UpdateSearchResults();
-        }
-
-        private void UpdateSearchResults()
-        {
-            var searchText = _searchView.SearchText;
-            var results = _classrooms.RechercherSalles(searchText);
-            _searchView.AfficherResultats(results);
+            _classrooms.RechercherSalles("");
         }
 
     }

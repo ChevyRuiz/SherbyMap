@@ -47,6 +47,30 @@ namespace SherbyMap.Views
             
         }
 
+        // Le button pour l'etage 1
+        private void button8_Click(object sender, EventArgs e)
+        {
+            button8.BackColor = Color.Gold;
+            button4.BackColor = Color.Gold;
+            button5.BackColor = Color.Gold;
+
+            button8.BackColor = Color.DarkSeaGreen;
+
+            EtageChanged?.Invoke(this, 1);
+        }
+        // Le button pour l'etage 2
+        private void button4_Click(object sender, EventArgs e)
+        {
+            button8.BackColor = Color.Gold;
+            button4.BackColor = Color.Gold;
+            button5.BackColor = Color.Gold;
+
+            button4.BackColor = Color.DarkSeaGreen;
+
+            EtageChanged?.Invoke(this, 2);
+        }
+
+        // Le button pour l'etage 3
         private void button5_Click(object sender, EventArgs e)
         {
             button8.BackColor = Color.Gold;
@@ -55,6 +79,23 @@ namespace SherbyMap.Views
 
             button5.BackColor = Color.DarkSeaGreen;
             EtageChanged?.Invoke(this, 3);
+        }
+
+        // Quand l'utilisateur clique sur le bouton avec un X, on déclenche l'événement ClearClicked
+        private void button3_Click(object sender, EventArgs e)
+        {
+            ClearClicked?.Invoke(this, EventArgs.Empty);
+        }
+
+        // Quand l'utilisateur clique sur le bouton avec le triangle, on déclenche l'événement PositionClicked
+        private void button2_Click(object sender, EventArgs e)
+        {
+            button8.BackColor = Color.Gold;
+            button4.BackColor = Color.Gold;
+            button5.BackColor = Color.Gold;
+
+            button8.BackColor = Color.DarkSeaGreen;
+            PositionClicked?.Invoke(this, EventArgs.Empty);
         }
 
         private void panel3_Paint(object sender, PaintEventArgs e)
@@ -72,7 +113,7 @@ namespace SherbyMap.Views
                 bouton.Region = new Region(chemin);
             }
         }
-
+        // Affiche l'image de l'étage correspondant au nom de fichier donné
         public void AfficherEtage(string nomFichier)
         {
             string chemin = Path.Combine(Application.StartupPath, "Models", nomFichier);
@@ -83,7 +124,7 @@ namespace SherbyMap.Views
         {
             throw new NotImplementedException();
         }
-
+        // Affiche le chemin rouge sur la carte
         public void AfficherChemin()
         {
             panel2.Visible = true;
@@ -103,44 +144,13 @@ namespace SherbyMap.Views
 
         }
 
-        private void button8_Click(object sender, EventArgs e)
-        {
-            button8.BackColor = Color.Gold;
-            button4.BackColor = Color.Gold;
-            button5.BackColor = Color.Gold;
-
-            button8.BackColor = Color.DarkSeaGreen;
-
-            EtageChanged?.Invoke(this, 1);
-        }
-
-        private void button4_Click(object sender, EventArgs e)
-        {
-            button8.BackColor = Color.Gold;
-            button4.BackColor = Color.Gold;
-            button5.BackColor = Color.Gold;
-
-            button4.BackColor = Color.DarkSeaGreen;
-
-            EtageChanged?.Invoke(this, 2);
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            button8.BackColor = Color.Gold;
-            button4.BackColor = Color.Gold;
-            button5.BackColor = Color.Gold;
-
-            button8.BackColor = Color.DarkSeaGreen;
-            PositionClicked?.Invoke(this, EventArgs.Empty);
-        }
-
 
         private void pictureBox1_Click(object sender, EventArgs e)
         {
 
         }
 
+        // Montrer ou cacher la personne sur la carte
         public void HidePerson()
         {
             pictureBox1.Visible = false;
@@ -161,6 +171,7 @@ namespace SherbyMap.Views
 
         }
 
+        // Réinitialise les couleurs des boutons d'étage
         public void ResetButtons()
         {
             button8.BackColor = Color.Gold;
@@ -170,9 +181,5 @@ namespace SherbyMap.Views
             button8.BackColor = Color.DarkSeaGreen;
         }
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            ClearClicked?.Invoke(this, EventArgs.Empty);
-        }
     }
 }

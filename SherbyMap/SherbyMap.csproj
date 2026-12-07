@@ -52,6 +52,7 @@
     <Compile Include="Controllers\SearchController.cs" />
     <Compile Include="Models\Classrooms.cs" />
     <Compile Include="Models\Floors.cs" />
+    <Compile Include="Models\IObserver.cs" />
     <Compile Include="Views\FenetrePricipale.cs">
       <SubType>Form</SubType>
     </Compile>

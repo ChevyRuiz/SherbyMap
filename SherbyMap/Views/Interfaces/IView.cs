@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace SherbyMap.Views.Interfaces
 {
+    // Interface de base pour toutes les vues
     public interface IView
     {
         void Show();

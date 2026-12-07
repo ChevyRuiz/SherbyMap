@@ -15,7 +15,8 @@ namespace SherbyMap.Views
     {
         public string SearchText { get; set; } = string.Empty;
 
-        public Button[] buttons => new Button[] { btn_D4_2021, btn_D4_2022, btn_D4_2023, btn_D4_2024, btn_D4_2025, btn_D4_2026 };
+        // 6 buttons pour les resultats de recherche
+        public Button[] _buttons => new Button[] { btn_D4_2021, btn_D4_2022, btn_D4_2023, btn_D4_2024, btn_D4_2025, btn_D4_2026 };
 
         public SearchView()
         {
@@ -35,32 +36,32 @@ namespace SherbyMap.Views
         {
         }
 
-        public void AfficherResultats(IEnumerable<string> salles)
+        // Met à jour les boutons avec les résultats de recherche
+        public void Update(IEnumerable<string> salles)
         {
-            for(int i = 0; i < buttons.Length; i++)
+            var liste = salles.ToList();
+            for (int i = 0; i < _buttons.Length; i++)
             {
-                if (i < salles.Count())
-                {
-                    buttons[i].Text = salles.ElementAt(i);
-                    buttons[i].Visible = true;
-                }
-                else
-                {
-                    buttons[i].Visible = false;
-                }
+                _buttons[i].Visible = i < liste.Count;
+                if (i < liste.Count)
+                    _buttons[i].Text = liste[i];
             }
         }
 
+        // Quand l'utilisateur clique sur le bouton avec un X, on déclenche l'événement ExitClicked
         private void gbtn_X_Click(object sender, EventArgs e)
         {
             ExitClicked?.Invoke(this, EventArgs.Empty);
         }
 
+        // Quand l'utilisateur change le texte de recherche, on déclenche l'événement SearchTextChanged
         private void gtxt_recherche_TextChanged(object sender, EventArgs e)
         {
             SearchText = gtxt_recherche.Text;
             SearchTextChanged?.Invoke(this, EventArgs.Empty);
         }
+
+        // Quand l'utilisateur clique sur un bouton de salle, on déclenche l'événement ClassRoomClicked
 
         private void btn_D4_2021_Click(object sender, EventArgs e)
         {

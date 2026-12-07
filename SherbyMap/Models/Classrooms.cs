@@ -6,18 +6,35 @@ using System.Threading.Tasks;
 
 namespace SherbyMap.Models
 {
-    public class Classrooms
+    public class Classrooms : ISujet<IEnumerable<string>>
     {
-        public string[] classRooms = new string[] { "D3-2021", "D3-2022", "D3-2013", "D4-2024", "D4-2011", "D4-2012" };
+        private readonly List<IObservateur<IEnumerable<string>>> _observers
+            = new List<IObservateur<IEnumerable<string>>>();
 
-        public IEnumerable<string> RechercherSalles(string texte)
+        public string[] classRooms = { "D3-2021", "D3-2022", "D3-2013", "D4-2024", "D4-2011", "D4-2012" };
+
+        private List<string> _resultats = new List<string>();
+
+        // Recherche les salles correspondant au texte de la recherche et notifie les observateurs
+        public void RechercherSalles(string texte)
         {
             if (string.IsNullOrWhiteSpace(texte))
-                return classRooms;
+                _resultats = classRooms.ToList();
+            else
+                _resultats = classRooms
+                    .Where(s => s.IndexOf(texte, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .ToList();
 
-            return classRooms.Where(s => s.IndexOf(texte, StringComparison.OrdinalIgnoreCase) >= 0);
+            Notify();
+        }
+
+        public void Subscribe(IObservateur<IEnumerable<string>> observer) => _observers.Add(observer);
+        public void Unsubscribe(IObservateur<IEnumerable<string>> observer) => _observers.Remove(observer);
+
+        public void Notify()
+        {
+            foreach (var observer in _observers)
+                observer.Update(_resultats);
         }
     }
-
-
 }
