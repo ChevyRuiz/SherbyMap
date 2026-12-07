@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SherbyMap.Views.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,8 +11,9 @@ using System.Windows.Forms;
 
 namespace SherbyMap.Views
 {
-    public partial class LandingView : UserControl
+    public partial class LandingView : UserControl, ILandingView
     {
+        public event EventHandler AccederClicked;
         public LandingView()
         {
             InitializeComponent();
@@ -24,13 +26,7 @@ namespace SherbyMap.Views
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Control panel = this.Parent;
-
-            MapView vue = new MapView();
-            vue.Dock = DockStyle.Fill;
-
-            panel.Controls.Clear();
-            panel.Controls.Add(vue);
+            AccederClicked?.Invoke(this, EventArgs.Empty);
         }
 
        

@@ -16,15 +16,18 @@ namespace SherbyMap
         public FenetrePricipale()
         {
             InitializeComponent();
-            LandingView vue = new LandingView();
-            vue.Dock = DockStyle.Fill;
-            panel1.Controls.Add(vue);
         }
 
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        public void AddView(UserControl vue)
+        {
+            vue.Dock = DockStyle.Fill;
+            panel1.Controls.Add(vue);
         }
     }
 }

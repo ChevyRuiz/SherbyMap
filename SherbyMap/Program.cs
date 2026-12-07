@@ -1,4 +1,8 @@
-﻿using System;
+﻿using SherbyMap.Controllers;
+using SherbyMap.Models;
+using SherbyMap.Views.Interfaces;
+using SherbyMap.Views;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +20,24 @@ namespace SherbyMap
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FenetrePricipale());
+
+            ILandingView landingView = new LandingView();
+            IMapView mapView = new MapView();
+            ISearchView searchView = new SearchView();
+            Classrooms classrooms = new Classrooms();
+            Floors floors = new Floors();
+
+            var fenetre = new FenetrePricipale();
+            fenetre.AddView((UserControl)landingView);
+            fenetre.AddView((UserControl)mapView);
+            fenetre.AddView((UserControl)searchView);
+
+            mapView.Hide();
+            searchView.Hide();
+
+            AppController appController = new AppController(landingView, mapView, searchView, floors, classrooms);
+
+            Application.Run(fenetre);
         }
     }
 }
